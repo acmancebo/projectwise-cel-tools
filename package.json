@@ -1,0 +1,68 @@
+{
+  "name": "projectwise-cel-tools",
+  "displayName": "ProjectWise CEL Tools",
+  "description": "Syntax highlighting, formatting, diagnostics, completion and hover support for ProjectWise CEL expressions.",
+  "version": "1.0.0",
+  "publisher": "anderson-mancebo",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/acmancebo/projectwise-cel-tools.git" },
+  "homepage": "https://github.com/acmancebo/projectwise-cel-tools#readme",
+  "bugs": { "url": "https://github.com/acmancebo/projectwise-cel-tools/issues" },
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Programming Languages", "Formatters", "Linters"],
+  "keywords": ["CEL", "ProjectWise", "Bentley", "formatter", "syntax highlighting"],
+  "activationEvents": ["onLanguage:powershell"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "projectwise-cel",
+      "aliases": ["ProjectWise CEL", "PW CEL", "CEL"],
+      "extensions": [".pwcel", ".cel"],
+      "configuration": "./language-configuration.json",
+      "icon": { "light": "./icons/cel-light.svg", "dark": "./icons/cel-dark.svg" }
+    }],
+    "grammars": [{
+      "language": "projectwise-cel",
+      "scopeName": "source.projectwise-cel",
+      "path": "./syntaxes/projectwise-cel.tmLanguage.json"
+    }],
+    "snippets": [{ "language": "projectwise-cel", "path": "./snippets/projectwise-cel.json" }],
+    "commands": [
+      { "command": "projectwiseCel.formatDocument", "title": "ProjectWise CEL: Format Document" },
+      { "command": "projectwiseCel.formatSelection", "title": "ProjectWise CEL: Format Selection" },
+      { "command": "projectwiseCel.minify", "title": "ProjectWise CEL: Minify Expression" },
+      { "command": "projectwiseCel.copySingleLine", "title": "ProjectWise CEL: Copy as Single Line" },
+      { "command": "projectwiseCel.runInPowerShell", "title": "ProjectWise CEL: Run in PowerShell", "icon": "$(play)" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "projectwiseCel.formatSelection", "when": "editorLangId == projectwise-cel && editorHasSelection", "group": "1_modification" },
+        { "command": "projectwiseCel.minify", "when": "editorLangId == projectwise-cel", "group": "1_modification" },
+        { "command": "projectwiseCel.runInPowerShell", "when": "editorLangId == projectwise-cel", "group": "2_run" }
+      ],
+      "editor/title/run": [
+        { "command": "projectwiseCel.runInPowerShell", "when": "editorLangId == projectwise-cel", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "ProjectWise CEL Tools",
+      "properties": {
+        "projectwiseCel.indentSize": { "type": "number", "default": 4, "minimum": 1, "maximum": 8, "description": "Number of spaces per indentation level." },
+        "projectwiseCel.maxLineLength": { "type": "number", "default": 100, "minimum": 40, "maximum": 240, "description": "Preferred maximum formatted line length." },
+        "projectwiseCel.breakBeforeLogicalOperators": { "type": "boolean", "default": true, "description": "Break before && and || in complex expressions." },
+        "projectwiseCel.diagnostics": { "type": "boolean", "default": true, "description": "Enable local syntax diagnostics." },
+        "projectwiseCel.contextProfile": {
+          "type": "string",
+          "enum": ["document", "workArea", "version", "all", "contextless"],
+          "default": "document",
+          "description": "CEL context profile for standalone .cel and .pwcel files. PowerShell here-strings infer the profile from Invoke-PWCelExpression parameters."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {}
+}

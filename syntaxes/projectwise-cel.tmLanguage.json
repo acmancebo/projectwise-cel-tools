@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ProjectWise CEL",
+  "scopeName": "source.projectwise-cel",
+  "patterns": [
+    { "include": "#powershellComments" },
+    { "include": "#celHereString" },
+    { "include": "#powershellBrackets" },
+    { "include": "#powershellStrings" },
+    { "include": "#powershellVariables" },
+    { "include": "#powershellParameters" },
+    { "include": "#numbers" },
+    { "include": "#powershellCommands" },
+    { "include": "#powershellPunctuation" }
+  ],
+  "repository": {
+    "powershellComments": { "patterns": [
+      { "name": "comment.line.number-sign.powershell", "match": "#.*$" },
+      { "name": "comment.block.powershell", "begin": "<#", "end": "#>" }
+    ]},
+    "celHereString": { "patterns": [
+      { "name": "meta.embedded.block.projectwise-cel", "begin": "@\"", "end": "^\"@", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.powershell" } }, "patterns": [{ "include": "#celExpression" }] },
+      { "name": "meta.embedded.block.projectwise-cel", "begin": "@'", "end": "^'@", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.powershell" } }, "patterns": [{ "include": "#celExpression" }] }
+    ]},
+    "celExpression": { "patterns": [
+      { "include": "#comments" }, { "include": "#strings" }, { "include": "#numbers" },
+      { "include": "#contexts" }, { "include": "#constants" }, { "include": "#operators" },
+      { "include": "#functions" }, { "include": "#brackets" }, { "include": "#punctuation" }, { "include": "#properties" }
+    ]},
+    "punctuation": { "patterns": [
+      { "name": "punctuation.separator.comma.projectwise-cel", "match": "," },
+      { "name": "punctuation.accessor.projectwise-cel", "match": "\\." }
+    ]},
+    "brackets": { "patterns": [
+      { "name": "meta.round.projectwise-cel", "begin": "\\(", "end": "\\)", "beginCaptures": { "0": { "name": "punctuation.section.round.begin.projectwise-cel" } }, "endCaptures": { "0": { "name": "punctuation.section.round.end.projectwise-cel" } }, "patterns": [{ "include": "#celExpression" }] },
+      { "name": "meta.square.projectwise-cel", "begin": "\\[", "end": "\\]", "beginCaptures": { "0": { "name": "punctuation.section.square.begin.projectwise-cel" } }, "endCaptures": { "0": { "name": "punctuation.section.square.end.projectwise-cel" } }, "patterns": [{ "include": "#celExpression" }] },
+      { "name": "meta.curly.projectwise-cel", "begin": "\\{", "end": "\\}", "beginCaptures": { "0": { "name": "punctuation.section.curly.begin.projectwise-cel" } }, "endCaptures": { "0": { "name": "punctuation.section.curly.end.projectwise-cel" } }, "patterns": [{ "include": "#celExpression" }] }
+    ]},
+    "comments": { "patterns": [
+      { "name": "comment.line.double-slash.projectwise-cel", "match": "//.*$" },
+      { "name": "comment.block.projectwise-cel", "begin": "/\\*", "end": "\\*/" }
+    ]},
+    "strings": { "patterns": [
+      { "name": "string.quoted.double.projectwise-cel", "begin": "\"", "end": "\"", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.projectwise-cel" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.projectwise-cel" } }, "patterns": [{ "name": "constant.character.escape.projectwise-cel", "match": "\\\\." }, { "name": "constant.other.placeholder.projectwise-cel", "match": "\\{\\d+(?::[^}]*)?\\}" }] },
+      { "name": "string.quoted.single.projectwise-cel", "begin": "'", "end": "'", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.projectwise-cel" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.projectwise-cel" } }, "patterns": [{ "name": "constant.character.escape.projectwise-cel", "match": "\\\\." }] }
+    ]},
+    "numbers": { "patterns": [{ "name": "constant.numeric.projectwise-cel", "match": "(?<![\\w.])-?\\b(?:0[xX][0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b" }] },
+    "contexts": { "patterns": [{ "name": "variable.language.context.projectwise-cel", "match": "\\b(?:thisDocument|thisForm|thisUser|thisFolder|thisEnvironment|lib)\\b" }] },
+    "constants": { "patterns": [{ "name": "constant.language.projectwise-cel", "match": "\\b(?:true|false|null)\\b" }] },
+    "operators": { "patterns": [{ "name": "keyword.operator.projectwise-cel", "match": "(?:==|!=|<=|>=|&&|\\|\\||[!<>+\\-*/%?:])" }] },
+    "functions": { "patterns": [{ "name": "support.function.projectwise-cel", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" }] },
+    "properties": { "patterns": [{ "name": "variable.other.property.projectwise-cel", "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*\\b" }] },
+    "powershellStrings": { "patterns": [
+      { "name": "string.quoted.double.powershell", "begin": "\"", "end": "\"", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.powershell" } }, "patterns": [{ "name": "variable.other.powershell", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" }] },
+      { "name": "string.quoted.single.powershell", "begin": "'", "end": "'", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.powershell" } } }
+    ]},
+    "powershellVariables": { "patterns": [{ "name": "variable.other.powershell", "match": "\\$[A-Za-z_][A-Za-z0-9_:]*" }] },
+    "powershellParameters": { "patterns": [{ "name": "constant.other.option.powershell", "match": "(?<=\\s)-[A-Za-z][A-Za-z0-9]*\\b" }] },
+    "powershellCommands": { "patterns": [{ "name": "support.function.powershell", "match": "\\b[A-Za-z]+-[A-Za-z]+\\b" }] },
+    "powershellPunctuation": { "patterns": [
+      { "name": "punctuation.separator.comma.powershell", "match": "," },
+      { "name": "punctuation.terminator.statement.powershell", "match": ";" },
+      { "name": "punctuation.accessor.powershell", "match": "\\." }
+    ]},
+    "powershellBrackets": { "patterns": [
+      { "name": "meta.round.powershell", "begin": "\\(", "end": "\\)", "beginCaptures": { "0": { "name": "punctuation.section.round.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.section.round.end.powershell" } }, "patterns": [{ "include": "$self" }] },
+      { "name": "meta.square.powershell", "begin": "\\[", "end": "\\]", "beginCaptures": { "0": { "name": "punctuation.section.square.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.section.square.end.powershell" } }, "patterns": [{ "include": "$self" }] },
+      { "name": "meta.curly.powershell", "begin": "\\{", "end": "\\}", "beginCaptures": { "0": { "name": "punctuation.section.curly.begin.powershell" } }, "endCaptures": { "0": { "name": "punctuation.section.curly.end.powershell" } }, "patterns": [{ "include": "$self" }] }
+    ]}
+  }
+}

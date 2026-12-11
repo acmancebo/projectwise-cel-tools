@@ -1,0 +1,6 @@
+{
+  "Conditional expression": { "prefix": "if", "body": ["${1:condition}", "    ? ${2:valueWhenTrue}", "    : ${3:valueWhenFalse}"], "description": "CEL ternary conditional" },
+  "Format value": { "prefix": "format", "body": "format("${1:{0}}", ${2:value})", "description": "ProjectWise CEL format expression" },
+  "Null-safe string": { "prefix": "nstr", "body": "${1:value} == null ? "" : ${1:value}", "description": "Explicit null handling pattern" },
+  "Library expression": { "prefix": "lib", "body": "lib.${1:Library}.${2:Expression}(${3:arguments})", "description": "Call a ProjectWise CEL library expression" }
+}
